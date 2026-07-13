@@ -1,0 +1,1686 @@
+/* =====================================
+GLOBAL RESET
+===================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+
+
+body{
+
+    font-family:Arial,sans-serif;
+
+    background:#050816;
+
+    color:white;
+
+    overflow-x:hidden;
+
+}
+
+
+
+/* =====================================
+HEADER / NAVBAR
+===================================== */
+
+
+.header{
+
+    padding:20px 70px;
+
+    background:#050816;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+
+    transition:.3s;
+
+}
+
+
+
+.nav{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+.nav__brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+
+.nav__brand img{
+
+    border-radius:50%;
+
+    transition:.5s;
+
+}
+
+
+
+.nav__brand img:hover{
+
+    transform:rotate(360deg);
+
+}
+
+
+
+.nav__logo{
+
+    font-size:32px;
+
+    color:#38bdf8;
+
+}
+
+
+
+.nav__menu{
+
+    display:flex;
+
+    gap:35px;
+
+    list-style:none;
+
+}
+
+
+
+.nav__menu a{
+
+    text-decoration:none;
+
+    color:white;
+
+    position:relative;
+
+    transition:.3s;
+
+}
+
+
+
+.nav__menu a::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:3px;
+
+    background:#38bdf8;
+
+    bottom:-8px;
+
+    left:0;
+
+    transition:.4s;
+
+}
+
+
+
+.nav__menu a:hover::after,
+.nav__menu a.active::after{
+
+    width:100%;
+
+}
+
+
+
+.nav__menu a:hover,
+.nav__menu a.active{
+
+    color:#38bdf8;
+
+}
+
+
+
+
+#menu-toggle{
+
+    display:none;
+
+}
+
+
+
+.nav__hamburger{
+
+    display:none;
+
+    font-size:32px;
+
+    cursor:pointer;
+
+    color:#38bdf8;
+
+}
+
+
+
+
+
+/* =====================================
+BUTTONS
+===================================== */
+
+
+button{
+
+    cursor:pointer;
+
+    will-change:transform;
+
+}
+
+
+
+.nav__button,
+.hero__button,
+.about__button{
+
+
+    border:none;
+
+    padding:14px 30px;
+
+    border-radius:30px;
+
+    font-size:large;
+
+    background:
+
+    linear-gradient(45deg,#2563eb,#9333ea);
+
+    color:white;
+
+    transition:.4s;
+
+
+}
+
+
+
+button:hover{
+
+    box-shadow:
+
+    0 0 25px #2563eb;
+
+}
+
+
+
+
+
+/* =====================================
+HERO SECTION
+===================================== */
+
+
+.hero{
+
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+    padding:120px 70px;
+
+    overflow:hidden;
+
+}
+
+
+
+.hero__title{
+
+    font-size:55px;
+
+    line-height:1.2;
+
+}
+
+
+
+.hero__title span{
+
+    color:#38bdf8;
+
+}
+
+
+
+.hero__text{
+
+
+    margin:25px 0;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+    color:#cbd5e1;
+
+
+}
+
+
+
+.hero__image{
+
+    width:100%;
+
+    border-radius:25px;
+
+    will-change:transform;
+
+    transform-style:preserve-3d;
+
+}
+
+
+
+.hero__image:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+
+
+/* =====================================
+FEATURES SECTION
+===================================== */
+
+
+.features{
+
+    padding:120px 70px;
+
+}
+
+
+
+.section__title{
+
+    text-align:center;
+
+    font-size:40px;
+
+    margin-bottom:50px;
+
+}
+
+
+
+
+
+.features__layout{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+    align-items:start;
+
+}
+
+
+
+
+
+.features__large{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:30px;
+
+}
+
+
+
+
+
+.features__small{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:30px;
+
+}
+
+
+
+
+
+/* =====================================
+FEATURE CARDS
+===================================== */
+
+
+.card{
+
+
+    background:#111827;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    position:relative;
+
+    overflow:hidden;
+
+
+    opacity:1;
+
+
+    transform-style:preserve-3d;
+
+    will-change:transform;
+
+
+    transition:
+
+    background .4s,
+
+    box-shadow .4s;
+
+
+}
+
+
+
+
+.card::before{
+
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    background:#38bdf8;
+
+    border-radius:50%;
+
+    top:-60px;
+
+    right:-60px;
+
+    opacity:.12;
+
+
+}
+
+
+
+
+
+.card:hover{
+
+
+    background:#172554;
+
+
+    box-shadow:
+
+    0 0 35px rgba(56,189,248,.4);
+
+
+}
+
+
+
+
+
+.card img{
+
+
+    width:100%;
+
+    height:250px;
+
+    object-fit:cover;
+
+    border-radius:15px;
+
+    margin-bottom:20px;
+
+    transition:.4s;
+
+
+}
+
+
+
+
+
+.card:hover img{
+
+
+    transform:scale(1.05);
+
+
+}
+
+
+
+
+
+.card h3{
+
+
+    font-size:24px;
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.card p{
+
+
+    color:#cbd5e1;
+
+    line-height:1.6;
+
+
+}
+
+
+
+
+
+.card__large{
+
+
+    min-height:350px;
+
+}        
+/* =====================================
+ABOUT SECTION
+===================================== */
+
+
+.about{
+
+    padding:120px 70px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+    background:#0f172a;
+
+}
+
+
+
+.about img{
+
+    width:100%;
+
+    border-radius:25px;
+
+    transition:.5s;
+
+}
+
+
+
+.about img:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+.about__content h2{
+
+    font-size:40px;
+
+}
+
+
+
+.about__content p{
+
+    margin:25px 0;
+
+    line-height:1.8;
+
+    color:#cbd5e1;
+
+}
+
+
+
+
+
+
+
+/* =====================================
+PROCESS SECTION
+===================================== */
+
+
+.process{
+
+    padding:120px 70px;
+
+    background:#050816;
+
+}
+
+
+
+
+
+.process__description{
+
+
+    max-width:700px;
+
+    margin:0 auto 50px;
+
+    text-align:center;
+
+    color:#cbd5e1;
+
+    font-size:18px;
+
+    line-height:1.7;
+
+
+}
+
+
+
+
+
+.process__grid{
+
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+
+}
+
+
+
+
+
+
+
+/* PROCESS CARD */
+
+
+.process__card{
+
+
+    background:#111827;
+
+
+    padding:35px 25px;
+
+
+    border-radius:25px;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+    border:1px solid transparent;
+
+
+
+    transform-style:preserve-3d;
+
+
+    will-change:transform;
+
+
+
+    transition:
+
+
+    background .4s,
+
+
+    box-shadow .4s,
+
+
+    border .4s;
+
+
+}
+
+
+
+
+
+.process__card::before{
+
+
+    content:"";
+
+
+    position:absolute;
+
+
+    width:120px;
+
+
+    height:120px;
+
+
+    background:#2563eb;
+
+
+    border-radius:50%;
+
+
+    top:-60px;
+
+
+    right:-60px;
+
+
+    opacity:.15;
+
+
+}
+
+
+
+
+
+
+
+.process__card span{
+
+
+    display:inline-block;
+
+
+    font-size:18px;
+
+
+    color:#38bdf8;
+
+
+    font-weight:bold;
+
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+
+
+.process__card img{
+
+
+    width:70px;
+
+
+    height:70px;
+
+
+    object-fit:contain;
+
+
+    margin-bottom:20px;
+
+
+    transition:.5s;
+
+
+}
+
+
+
+
+
+.process__card h3{
+
+
+    font-size:24px;
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.process__card p{
+
+
+    color:#cbd5e1;
+
+
+    line-height:1.6;
+
+
+}
+
+
+
+
+
+.process__card:hover{
+
+
+    background:#172554;
+
+
+    border-color:#38bdf8;
+
+
+    box-shadow:
+
+
+    0 0 35px rgba(56,189,248,.35);
+
+
+}
+
+
+
+
+
+.process__card:hover img{
+
+
+    transform:scale(1.15) rotate(8deg);
+
+
+}
+
+
+
+
+
+
+
+
+/* =====================================
+CONTACT SECTION
+===================================== */
+
+
+.contact{
+
+    padding:120px 70px;
+
+    background:#0f172a;
+
+}
+
+
+
+.contact__container{
+
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:50px;
+
+    align-items:center;
+
+
+}
+
+
+
+.contact__info h3{
+
+
+    font-size:35px;
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+
+
+.contact__info p{
+
+
+    margin:15px 0;
+
+    color:#cbd5e1;
+
+    line-height:1.7;
+
+
+}
+
+
+
+
+
+
+
+.contact__form{
+
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+
+}
+
+
+
+
+
+.contact__form input,
+.contact__form textarea{
+
+
+    padding:16px;
+
+    border:1px solid #38bdf8;
+
+    border-radius:12px;
+
+    background:#111827;
+
+    color:white;
+
+
+}
+
+
+
+
+
+.contact__form textarea{
+
+
+    height:140px;
+
+    resize:none;
+
+
+}
+
+
+
+
+
+.contact__form button{
+
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:30px;
+
+
+    font-size:large;
+
+
+    background:
+
+    linear-gradient(45deg,#2563eb,#9333ea);
+
+
+    color:white;
+
+
+    transition:.4s;
+
+
+}
+
+
+
+
+
+
+
+
+
+/* =====================================
+FOOTER
+===================================== */
+
+
+.footer{
+
+
+    background:#020617;
+
+
+    padding:60px 70px;
+
+
+    color:#cbd5e1;
+
+
+}
+
+
+
+
+.footer__container{
+
+
+    display:grid;
+
+
+    grid-template-columns:2fr 1fr 1fr 1fr;
+
+
+    gap:40px;
+
+
+}
+
+
+
+
+
+.footer h2{
+
+
+    color:#38bdf8;
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.footer h3{
+
+
+    color:white;
+
+
+    margin-bottom:15px;
+
+
+}
+
+
+
+
+
+.footer p{
+
+
+    margin:10px 0;
+
+
+    line-height:1.6;
+
+
+}
+
+
+
+
+
+.footer__bottom{
+
+
+    margin-top:40px;
+
+
+    padding-top:20px;
+
+
+    border-top:1px solid #1e293b;
+
+
+    text-align:center;
+
+
+}
+
+/* =====================================
+RESPONSIVE DESIGN
+===================================== */
+
+
+@media(max-width:1000px){
+
+
+.header{
+
+    padding:20px;
+
+}
+
+
+
+.nav__hamburger{
+
+    display:block;
+
+}
+
+
+
+.nav__menu{
+
+
+    position:absolute;
+
+    top:70px;
+
+    left:0;
+
+    width:100%;
+
+    background:#050816;
+
+    display:none;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    padding:30px;
+
+    border-radius:15px;
+
+
+}
+
+
+
+#menu-toggle:checked ~ .nav__menu{
+
+    display:flex;
+
+}
+
+
+
+.nav__button{
+
+    display:none;
+
+}
+
+
+
+
+
+.hero{
+
+
+    grid-template-columns:1fr;
+
+    padding:70px 30px;
+
+    text-align:center;
+
+
+}
+
+
+
+
+
+.features{
+
+
+    padding:70px 30px;
+
+
+}
+
+
+
+
+
+.features__layout{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+
+
+.about{
+
+
+    grid-template-columns:1fr;
+
+    padding:70px 30px;
+
+    text-align:center;
+
+
+}
+
+
+
+
+
+.process{
+
+
+    padding:70px 30px;
+
+
+}
+
+
+
+
+
+.process__grid{
+
+
+    grid-template-columns:repeat(2,1fr);
+
+
+}
+
+
+
+
+
+.contact{
+
+
+    padding:70px 30px;
+
+
+}
+
+
+
+
+
+.contact__container{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+
+
+.footer{
+
+
+    padding:50px 30px;
+
+
+}
+
+
+
+
+
+.footer__container{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+}
+
+
+
+
+
+@media(max-width:600px){
+
+
+
+.hero__title{
+
+    font-size:32px;
+
+}
+
+
+
+.section__title{
+
+    font-size:30px;
+
+}
+
+
+
+.features__small{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+
+
+.process__grid{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+
+}
+
+
+
+
+
+
+/* =====================================
+SCROLL PROGRESS BAR
+===================================== */
+
+
+.progress-bar{
+
+
+    position:fixed;
+
+
+    top:0;
+
+
+    left:0;
+
+
+    width:0%;
+
+
+    height:4px;
+
+
+    background:
+
+    linear-gradient(
+    90deg,
+    #38bdf8,
+    #9333ea
+    );
+
+
+    z-index:9999;
+
+
+    transform-origin:left;
+
+
+}
+
+
+
+
+
+
+
+
+/* =====================================
+BACK TO TOP BUTTON
+===================================== */
+
+
+.top-btn{
+
+
+    position:fixed;
+
+
+    right:30px;
+
+
+    bottom:30px;
+
+
+    width:55px;
+
+
+    height:55px;
+
+
+    border-radius:50%;
+
+
+    border:none;
+
+
+    background:#38bdf8;
+
+
+    color:white;
+
+
+    font-size:24px;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:center;
+
+
+    opacity:0;
+
+
+    visibility:hidden;
+
+
+    z-index:999;
+
+
+}
+
+
+
+
+
+
+
+
+/* =====================================
+CUSTOM CURSOR
+===================================== */
+
+
+.cursor{
+
+
+    position:fixed;
+
+
+    width:18px;
+
+
+    height:18px;
+
+
+    border-radius:50%;
+
+
+    background:#38bdf8;
+
+
+    pointer-events:none;
+
+
+    z-index:99999;
+
+
+    mix-blend-mode:screen;
+
+
+
+    box-shadow:
+
+    0 0 20px #38bdf8,
+
+    0 0 40px #38bdf8,
+
+    0 0 60px #38bdf8;
+
+
+}
+
+
+
+
+
+
+
+/* =====================================
+FLOATING BACKGROUND SHAPES
+===================================== */
+
+
+.shape{
+
+
+    position:fixed;
+
+
+    border-radius:50%;
+
+
+    filter:blur(80px);
+
+
+    z-index:-1;
+
+
+    opacity:.3;
+
+
+}
+
+
+
+.shape1{
+
+
+    width:250px;
+
+
+    height:250px;
+
+
+    background:#2563eb;
+
+
+    top:5%;
+
+
+    left:5%;
+
+
+}
+
+
+
+
+
+.shape2{
+
+
+    width:350px;
+
+
+    height:350px;
+
+
+    background:#9333ea;
+
+
+    bottom:10%;
+
+
+    right:5%;
+
+
+}
+
+
+
+
+
+.shape3{
+
+
+    width:200px;
+
+
+    height:200px;
+
+
+    background:#38bdf8;
+
+
+    top:45%;
+
+
+    left:45%;
+
+
+}
+
+
+
+
+
+
+/* =====================================
+GSAP OPTIMIZATION
+===================================== */
+
+
+.card,
+.process__card,
+.hero__image{
+
+
+    transform-style:preserve-3d;
+
+
+    will-change:transform;
+
+
+}
+
+
+
+
+button{
+
+
+    will-change:transform;
+
+
+}
+
+
+
+
+img{
+
+
+    max-width:100%;
+
+
+    display:block;
+
+
+}
